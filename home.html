@@ -1,0 +1,61 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Notes App</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📝 Notes App</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <textarea
+            name="content"
+            placeholder="Write your note..."
+            required
+        ></textarea>
+
+        <button type="submit">
+            Save Note
+        </button>
+
+    </form>
+
+    <div class="notes">
+
+        {% for note in notes %}
+
+        <div class="note-card">
+
+            <p>{{ note.content }}</p>
+
+            <a href="{% url 'delete' note.id %}">
+                Delete
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No notes yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script src="{% static 'app.js' %}"></script>
+
+</body>
+</html>
